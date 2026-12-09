@@ -98,6 +98,9 @@ Alur pertama kali tanpa data contoh:
 
 Saat development, request `/api`, `/health`, dan `/uploads` diteruskan Vite ke
 `http://localhost:8080`, jadi CORS tidak perlu diatur untuk penggunaan lokal.
+Bila backend berjalan di port lain (misalnya `API_PUBLISH_PORT=8081` karena
+8080 sudah dipakai), buat `.env` berisi `API_PROXY_TARGET=http://localhost:8081`
+lalu jalankan ulang `pnpm dev`.
 
 ## Environment
 
