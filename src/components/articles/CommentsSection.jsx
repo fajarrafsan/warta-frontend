@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MessageSquare, Trash2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -12,7 +12,7 @@ import ReportMenu from './ReportMenu.jsx'
 
 const PER_PAGE = 20
 
-export default function CommentsSection({ article }) {
+export default function CommentsSection({ article, onTotalChange }) {
   const { user, isAdmin, needsVerification, refreshUser } = useAuth()
   const location = useLocation()
   const [pages, setPages] = useState(1)
@@ -31,7 +31,13 @@ export default function CommentsSection({ article }) {
   }, [article.id, pages])
 
   const items = comments.data?.items ?? []
-  const total = comments.data?.meta.total ?? article.comment_count
+  const loadedTotal = comments.data?.meta.total
+  const total = loadedTotal ?? article.comment_count
+
+  useEffect(() => {
+    if (loadedTotal !== undefined) onTotalChange?.(loadedTotal)
+  }, [loadedTotal, onTotalChange])
+
   const hasMore = comments.data && pages < comments.data.meta.total_pages
 
   async function submit(event) {

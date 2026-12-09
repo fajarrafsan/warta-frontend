@@ -8,7 +8,7 @@ import { formatCount } from '../../utils/articleUtils.js'
 
 const buttonClass = 'focus-ring inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50'
 
-export default function ArticleActions({ article }) {
+export default function ArticleActions({ article, commentCount = article.comment_count }) {
   const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -84,7 +84,7 @@ export default function ArticleActions({ article }) {
       </button>
       <a href="#komentar" className={`${buttonClass} ${idleClass}`}>
         <MessageSquare aria-hidden="true" size={17} />
-        <span className="tabular-nums">{formatCount(article.comment_count)}</span>
+        <span className="tabular-nums">{formatCount(commentCount)}</span>
         <span className="sr-only">komentar</span>
       </a>
       <button type="button" onClick={share} className={`${buttonClass} ${idleClass}`}>

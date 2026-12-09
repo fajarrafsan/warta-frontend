@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Eye, Pencil } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { recordView } from '../api/articleApi.js'
@@ -71,6 +71,12 @@ export default function ArticlePage() {
 
   const articleId = article?.id
   const published = article?.status === 'published'
+
+  // Jumlah komentar terbaru dari daftar komentar, supaya tombol komentar ikut
+  // berubah setelah pembaca menulis atau menghapus komentar.
+  const [commentTotal, setCommentTotal] = useState(null)
+  const updateCommentTotal = useCallback((total) => setCommentTotal({ articleId, total }), [articleId])
+
   useEffect(() => {
     if (articleId && published) recordView(articleId)
   }, [articleId, published])
@@ -141,13 +147,19 @@ export default function ArticlePage() {
         )}
 
         <div className="mt-8 border-y border-border py-5">
-          <ArticleActions key={article.id} article={article} />
+          <ArticleActions
+            key={article.id}
+            article={article}
+            commentCount={commentTotal?.articleId === article.id ? commentTotal.total : article.comment_count}
+          />
         </div>
 
         {published && <AuthorBox authorId={article.author.id} />}
 
         <div id="komentar">
-          <CommentsSection article={article} />
+          {/* key: isian, jumlah halaman, dan daftar komentar artikel sebelumnya
+              tidak terbawa saat pindah ke artikel lain. */}
+          <CommentsSection key={article.id} article={article} onTotalChange={updateCommentTotal} />
         </div>
       </div>
 
