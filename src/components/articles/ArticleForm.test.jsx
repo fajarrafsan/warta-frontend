@@ -23,8 +23,12 @@ function renderForm(onSubmit = vi.fn()) {
 }
 
 async function fillValidForm(user) {
-  await user.type(screen.getByLabelText(/Title/), 'Panduan Lengkap Mengelola Artikel Digital')
-  await user.type(screen.getByLabelText(/Content/), content)
+  // Judul dan isi ditempel, bukan diketik per huruf: mengetik ratusan
+  // karakter membuat test melewati batas waktu 5 detik di mesin yang lambat.
+  await user.click(screen.getByLabelText(/Title/))
+  await user.paste('Panduan Lengkap Mengelola Artikel Digital')
+  await user.click(screen.getByLabelText(/Content/))
+  await user.paste(content)
   await user.selectOptions(screen.getByLabelText(/Category/), '2')
   await user.type(screen.getByLabelText(/Tags/), 'Golang, backend,  golang')
 }
