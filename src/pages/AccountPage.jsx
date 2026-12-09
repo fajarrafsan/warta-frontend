@@ -198,7 +198,7 @@ function PasswordForm() {
 
 export default function AccountPage() {
   useDocumentTitle('Akun')
-  const { user } = useAuth()
+  const { user, needsVerification } = useAuth()
 
   return (
     <div className="animate-fade-up mx-auto max-w-3xl space-y-8">
@@ -219,7 +219,7 @@ export default function AccountPage() {
         <PasswordForm />
       </Section>
 
-      {user.email_verified === false && (
+      {needsVerification && (
         <FormAlert>
           Email belum diverifikasi. Buka tautan di email pendaftaran, atau minta tautan baru dari kolom komentar artikel mana pun.
         </FormAlert>

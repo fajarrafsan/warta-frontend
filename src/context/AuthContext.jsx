@@ -22,9 +22,11 @@ export function AuthProvider({ children }) {
       user,
       isAuthenticated: Boolean(user),
       isAdmin: role === 'admin',
-      // false hanya bila backend menyatakan belum terverifikasi; sesi lama
-      // tanpa field ini tidak dianggap belum terverifikasi.
-      needsVerification: user?.email_verified === false,
+      // Backend yang memutuskan: needs_verification hanya true bila email
+      // belum terverifikasi dan verifikasi diwajibkan (REQUIRE_EMAIL_VERIFICATION).
+      // email_verified saja tidak cukup, karena di development verifikasi
+      // tidak wajib dan akun baru tetap boleh berkomentar.
+      needsVerification: user?.needs_verification === true,
       canWrite: role === 'admin' || role === 'author',
       login: authApi.login,
       register: authApi.register,
